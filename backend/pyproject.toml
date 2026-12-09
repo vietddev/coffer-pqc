@@ -3,6 +3,18 @@ name = "coffer"
 version = "0.1.0"
 description = "Coffer API: ciphertext metadata for sealed file sharing"
 requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.136.3",
+  "uvicorn[standard]==0.49.0",
+  "sqlalchemy==2.0.51",
+  "alembic==1.18.5",
+  "psycopg[binary]==3.3.4",
+  "pydantic-settings==2.14.2",
+  "PyJWT==2.13.0",
+  "bcrypt==5.0.0",
+  "boto3==1.43.7",
+  "email-validator==2.3.0",
+]
 
 [tool.vercel]
 entrypoint = "app.main:app"
