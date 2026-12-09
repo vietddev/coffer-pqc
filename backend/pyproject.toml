@@ -1,0 +1,29 @@
+[project]
+name = "coffer"
+version = "0.1.0"
+description = "Coffer API: ciphertext metadata for sealed file sharing"
+requires-python = ">=3.12"
+
+[tool.vercel]
+entrypoint = "app.main:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+  "ignore:.*starlette.testclient.*:UserWarning",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["app", "tests", "alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"alembic/versions/*.py" = ["E501"]
+"alembic/env.py" = ["E402"]
+"tests/conftest.py" = ["E402"]
